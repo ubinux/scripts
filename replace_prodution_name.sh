@@ -6,7 +6,7 @@ NEW_STRS=("ubinux_production" "ubinux_test")
 
 usage() {
     cat <<EOF
-Usage: $(basename "$0") [ARCH] [--dry-run] [-h|--help]
+Usage: $(basename "$0") [ARCH] [--dry-run] [--debug] [-h|--help]
 
 Replace "flatcar_production" / "flatcar_test" with
 "ubinux_production" / "ubinux_test" in the build image directory
@@ -20,18 +20,21 @@ Arguments:
 
 Options:
   --dry-run         Preview changes without modifying any files
+  --debug           Show informational output from the scan loop
   -h, --help        Show this help message and exit
 
 Examples:
   $(basename "$0")                # use default ARCH=amd64
   $(basename "$0") arm64          # operate on ./__build__/images/images/arm64-usr/latest/
   $(basename "$0") arm64 --dry-run
+  $(basename "$0") --debug        # show informational output
   $(basename "$0") --help         # show this help
 EOF
 }
 
 arch="amd64"
 dry_run=0
+debug=0
 positional_args=()
 
 for arg in "$@"; do
@@ -42,6 +45,9 @@ for arg in "$@"; do
             ;;
         --dry-run)
             dry_run=1
+            ;;
+        --debug)
+            debug=1
             ;;
         -*)
             echo "Error: unknown option: $arg" >&2
@@ -73,6 +79,12 @@ if [ "${#OLD_STRS[@]}" -ne "${#NEW_STRS[@]}" ]; then
     echo "Error: OLD_STRS and NEW_STRS must contain the same number of entries." >&2
     exit 2
 fi
+
+debug_echo() {
+    if [ "$debug" -eq 1 ]; then
+        echo "$@"
+    fi
+}
 
 SCRIPT_PATH="$(readlink -f -- "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s/%s\n' "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)" "$(basename -- "${BASH_SOURCE[0]}")")"
 SCRIPT_DIR="$(dirname -- "$SCRIPT_PATH")"
@@ -156,7 +168,7 @@ for dir in "${TARGET_DIRS[@]}"; do
                 echo "Would rename: $file -> $target"
                 renamed_count=$((renamed_count + 1))
             elif mv -- "$file" "$target"; then
-                echo "Renamed: $file -> $target"
+                debug_echo "Renamed: $file -> $target"
                 renamed_count=$((renamed_count + 1))
             else
                 echo "Error: failed to rename: $file -> $target" >&2
@@ -194,7 +206,7 @@ for dir in "${TARGET_DIRS[@]}"; do
             replace_hits=$((replace_hits + 1))
             replaced_count=$((replaced_count + 1))
         elif sed -i "${SED_ARGS[@]}" "$file"; then
-            echo "Content replaced: $file"
+            debug_echo "Content replaced: $file"
             replace_hits=$((replace_hits + 1))
             replaced_count=$((replaced_count + 1))
         else
@@ -244,7 +256,7 @@ for dir in "${TARGET_DIRS[@]}"; do
                 echo "Would relink: $link -> $newtarget"
                 relinked_count=$((relinked_count + 1))
             elif ln -sfn -- "$newtarget" "$link"; then
-                echo "Relinked: $link -> $newtarget"
+                debug_echo "Relinked: $link -> $newtarget"
                 relinked_count=$((relinked_count + 1))
             else
                 echo "Error: failed to relink: $link -> $newtarget" >&2
