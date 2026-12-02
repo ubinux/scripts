@@ -63,7 +63,7 @@ CPE_MAP = {
     "dbus": ("freedesktop", "dbus"),
     "dbus-glib": ("freedesktop", "dbus-glib"),
     "glib": ("gnome", "glib"),
-    "polkit": ("freedesktop", "policykit"),
+    "polkit": ("freedesktop", "polkit"),
     "systemd": ("freedesktop", "systemd"),
 
     # GnuPG
@@ -80,7 +80,7 @@ CPE_MAP = {
     "bind": ("isc", "bind"),
 
     # MIT
-    "mit-krb5": ("mit", "kerberos"),
+    "mit-krb5": ("mit", "kerberos_5"),
     "libtirpc": ("mit", "libtirpc"),
 
     # OpenBSD
@@ -112,7 +112,7 @@ CPE_MAP = {
     "tevent": ("samba", "tevent"),
 
     # libexpat
-    "expat": ("libexpat", "expat"),
+    "expat": ("libexpat_project", "libexpat"),
 
     # Linux-PAM
     "pam": ("linux-pam", "linux-pam"),
@@ -281,7 +281,7 @@ CPE_MAP = {
     "openldap": ("openldap", "openldap"),
     "bridge-utils": ("bridge-utils", "bridge-utils"),
     "ethertypes": ("ethertypes", "ethertypes"),
-    "rsync": ("rsync", "rsync"),
+    "rsync": ("samba", "rsync"),
     "socat": ("socat", "socat"),
     "whois": ("whois", "whois"),
 
@@ -332,7 +332,7 @@ CPE_MAP = {
     "locksmith": ("locksmith", "locksmith"),
     "mayday": ("mayday", "mayday"),
     "misc-files": ("misc-files", "misc-files"),
-    "nvidia-drivers-service": ("nvidia", "nvidia-drivers"),
+    "nvidia-drivers-service": ("nvidia", "gpu_display_driver"),
     "sdnotify-proxy": ("sdnotify-proxy", "sdnotify-proxy"),
     "seismograph": ("seismograph", "seismograph"),
     "toolbox": ("toolbox", "toolbox"),
