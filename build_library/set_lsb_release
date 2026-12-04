@@ -27,7 +27,7 @@ ROOT_FS_DIR="$FLAGS_root"
 
 # These variables are set in the base profile.
 eval $("portageq${FLAGS_board:+-}${FLAGS_board}" envvar -v BRANDING_OS_\*)
-UBINUX_VERSION="2026.11"
+UBINUX_VERSION="2026.12"
 BRANDING_OS_NAME="Ubinux Container Linux by Fujitsu"
 BRANDING_OS_PRETTY_NAME="${BRANDING_OS_NAME} ${UBINUX_VERSION}"
 BRANDING_OS_BUG_REPORT_URL="https://github.com/ubinux/scripts"
